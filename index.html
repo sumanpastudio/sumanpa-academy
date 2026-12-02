@@ -171,7 +171,8 @@
     .section-head p { color: var(--muted); margin: 0; font-size: 17px; }
 
     /* Pillars */
-    .pillars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .pillars { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+    @media (max-width: 1100px) { .pillars { grid-template-columns: repeat(2, 1fr); } }
     .pillar {
       background: var(--brown); border: 1px solid var(--brown-line); border-radius: var(--radius);
       padding: 30px 26px; position: relative; overflow: hidden;
@@ -373,7 +374,7 @@
       <div class="wrap">
         <div class="section-head reveal">
           <p class="eyebrow">What we talk about</p>
-          <h2>Three conversations that shape us</h2>
+          <h2>Four conversations that shape us</h2>
           <p>Everything we share comes back to one of these.</p>
         </div>
         <div class="pillars">
@@ -393,6 +394,12 @@
             <div class="num">03</div>
             <h3>The World</h3>
             <p>What's happening in Ghana, across Africa and around the world, and what it means for us.</p>
+            <span class="pillar-more">Read the articles &rarr;</span>
+          </a>
+          <a href="/road-clinic" class="pillar pillar-link reveal">
+            <div class="num">04</div>
+            <h3>The Road Clinic</h3>
+            <p>Real Ghanaian roads through an engineer's eyes: what is wrong, what it would take to fix, and how to keep it that way.</p>
             <span class="pillar-more">Read the articles &rarr;</span>
           </a>
         </div>
