@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>I Set Out to Stop Buying Peppers. Here Is What 7.6 Kg Taught Me. | Sumanpa Academy</title>
+  <meta name="description" content="Fifteen plants, one season, and a freezer full of habaneros and ghost peppers." />
+  <meta name="theme-color" content="#1f5c3a" />
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="icon" href="/icon-192.png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <!-- Nunito Sans is a backup for devices without Avenir -->
+  <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,wght@0,400;0,600;0,800;0,900;1,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --green: #1f5c3a; --green-deep: #153f28; --green-light: #2c7a4f;
+      --gold: #c9a14a; --gold-dark: #a9842f;
+      --brown: #2a1c12; --brown-line: #4a3526;
+      --black: #0d0b09; --white: #ffffff; --muted: #d9cfc4;
+      --paper: #faf7f0; --ink: #2a1c12; --ink-soft: #5c4a3b;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: "Avenir", "Avenir Next", "Nunito Sans", "Segoe UI", sans-serif; line-height: 1.7; -webkit-font-smoothing: antialiased; }
+    a { color: var(--green); }
+    img { max-width: 100%; display: block; }
+    .wrap { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 22px; }
+    .kente { height: 10px; background: repeating-linear-gradient(90deg, var(--gold) 0 40px, var(--black) 40px 52px, var(--green-light) 52px 92px, var(--black) 92px 104px, var(--gold) 104px 120px, var(--brown) 120px 160px); }
+
+    header.nav { position: sticky; top: 0; z-index: 50; background: rgba(13,11,9,.94); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid rgba(201,161,74,.18); color: var(--white); }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 66px; }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--white); }
+    .brand-mark { width: 36px; height: 36px; border-radius: 9px; background: var(--green); border: 1px solid var(--gold); display: grid; place-items: center; }
+    .brand-mark img { width: 20px; height: 30px; object-fit: contain; }
+    .brand-name { font-weight: 900; font-size: 17px; }
+    .brand-name span { color: var(--gold); }
+    .back { text-decoration: none; color: var(--muted); font-weight: 700; font-size: 15px; }
+    .back:hover { color: var(--gold); }
+
+    .head { background: linear-gradient(160deg, var(--green-deep), var(--black) 80%); color: var(--white); padding: 64px 0 52px; }
+    .head-in { max-width: 760px; margin: 0 auto; padding: 0 22px; }
+    .eyebrow { color: var(--gold); font-weight: 800; letter-spacing: .2em; text-transform: uppercase; font-size: 12px; margin: 0 0 14px; }
+    h1 { font-size: clamp(32px, 5vw, 50px); line-height: 1.12; margin: 0 0 18px; font-weight: 900; }
+    .meta { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; color: var(--muted); font-size: 14px; font-weight: 600; }
+    .tag { font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--gold); background: rgba(201,161,74,.16); padding: 4px 10px; border-radius: 999px; text-decoration: none; }
+
+    article { max-width: 760px; margin: 0 auto; padding: 48px 22px 24px; font-size: 18px; }
+    article p { margin: 0 0 20px; }
+    .intro { font-size: 20px; line-height: 1.65; color: var(--ink); }
+    article h2 { color: var(--green); font-size: 30px; line-height: 1.2; font-weight: 900; margin: 52px 0 16px; }
+    article h3 { color: var(--green); font-size: 21px; line-height: 1.3; font-weight: 800; margin: 36px 0 10px; }
+    strong { font-weight: 800; }
+
+    .slide { max-width: 480px; margin: 36px auto; padding: 0 22px; }
+    .slide.in-article { padding: 0; margin: 32px auto 36px; }
+    .slide img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 16px; box-shadow: 0 14px 34px rgba(42,28,18,.18); }
+    .photos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 36px auto; max-width: 1000px; padding: 0 22px; }
+    .photos img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 14px; }
+
+    .learn { display: grid; grid-template-columns: minmax(0, 1fr) 220px; gap: 26px; align-items: start; margin: 8px 0 20px; }
+    .learn img { border-radius: 14px; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+    .callout { background: #f1eadb; border-radius: 14px; padding: 18px 20px; margin: 0; font-size: 17px; }
+
+    .cta { background: var(--green); color: var(--white); border-radius: 20px; padding: 32px; margin: 52px 0 24px; border-bottom: 4px solid var(--gold); }
+    .cta h2 { color: var(--white); margin: 0 0 10px; }
+    .cta p { color: #e9e0d2; margin: 0 0 20px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 12px 24px; border-radius: 999px; background: var(--gold); color: var(--black); font-weight: 800; font-size: 16px; text-decoration: none; }
+    .btn:hover { background: var(--gold-dark); }
+    .note { font-size: 14px; color: var(--ink-soft); border-top: 1px solid #e4dccd; padding-top: 16px; margin-top: 28px; }
+
+    .more { max-width: 760px; margin: 0 auto 64px; padding: 0 22px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .more a { font-weight: 800; text-decoration: none; color: var(--green); }
+    .more a:hover { color: var(--gold-dark); }
+
+    .share { display: inline-flex; }
+    .share-btn { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 8px 16px; border-radius: 999px; border: 2px solid rgba(255,255,255,.3); background: transparent; color: var(--white); font: inherit; font-size: 14px; font-weight: 800; cursor: pointer; }
+    .share-btn:hover { border-color: var(--gold); color: var(--gold); }
+    .share-btn.light { border-color: var(--green); color: var(--green); min-height: 48px; padding: 10px 22px; font-size: 15px; }
+    .share-btn.light:hover { background: var(--green); color: var(--white); }
+    .share-end { max-width: 760px; margin: 0 auto 40px; padding: 24px 22px 0; text-align: center; border-top: 1px solid #e4dccd; }
+    .share-end p { margin: 0 0 14px; font-weight: 700; color: var(--ink); }
+    .share-menu { position: absolute; z-index: 100; min-width: 200px; background: var(--white); color: var(--ink); border-radius: 14px; box-shadow: 0 16px 40px rgba(0,0,0,.25); padding: 6px; display: flex; flex-direction: column; }
+    .share-menu[hidden] { display: none; }
+    .share-menu button, .share-menu a { display: block; text-align: left; background: none; border: none; font: inherit; font-size: 15px; font-weight: 700; color: var(--ink); text-decoration: none; padding: 12px 14px; border-radius: 10px; cursor: pointer; min-height: 44px; }
+    .share-menu button:hover, .share-menu a:hover { background: #f1eadb; color: var(--green); }
+    .toast { position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%) translateY(20px); background: var(--green); color: var(--white); border-bottom: 3px solid var(--gold); padding: 12px 22px; border-radius: 999px; font-weight: 800; font-size: 15px; opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; z-index: 200; }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    footer { background: var(--black); color: var(--muted); padding: 34px 0; font-size: 14px; }
+    footer a { color: var(--gold); font-weight: 800; text-decoration: none; }
+
+    @media (max-width: 700px) {
+      article { font-size: 17px; }
+      .intro { font-size: 18px; }
+      .photos { grid-template-columns: 1fr; max-width: 480px; }
+      .learn { grid-template-columns: 1fr; }
+      .learn img { max-width: 280px; }
+      .cta { padding: 24px; }
+    }
+    figure.fig { margin: 32px 0 36px; }
+    figure.fig img { width: 100%; border-radius: 14px; }
+    figure.fig.narrow { max-width: 460px; margin-left: auto; margin-right: auto; }
+    figure.fig .fig-title { color: var(--green); font-weight: 800; font-size: 17px; margin: 0 0 12px; }
+    figcaption { font-size: 14px; color: var(--ink-soft); font-style: italic; margin-top: 10px; line-height: 1.5; }
+    .chart-box { background: #ffffff; border: 1px solid #e4dccd; border-radius: 14px; padding: 18px; }
+    .chart-box img { border-radius: 0; }
+    article ul, article ol { margin: 0 0 22px; padding-left: 24px; }
+    article li { margin: 0 0 12px; }
+    .loop { background: #f1eadb; border-left: 0; border-radius: 14px; padding: 18px 20px; margin: 8px 0 22px; }
+    .loop strong { color: var(--green); }
+    .sources { font-size: 15px; color: var(--ink-soft); }
+    .sources li { margin-bottom: 10px; }
+    .dek { color: var(--muted); font-size: 19px; margin: -6px 0 18px; }
+    .table-wrap { overflow-x: auto; margin: 8px 0 12px; border: 1px solid #e4dccd; border-radius: 14px; }
+    table.match { width: 100%; border-collapse: collapse; font-size: 15px; min-width: 560px; background: #fff; }
+    table.match th { background: var(--green); color: var(--white); text-align: left; padding: 12px 14px; font-weight: 800; font-size: 14px; }
+    table.match td { padding: 12px 14px; border-top: 1px solid #e4dccd; vertical-align: top; }
+    table.match td:first-child { font-weight: 800; color: var(--green); }
+    table.match td:last-child { white-space: nowrap; font-weight: 700; }
+    .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .pair img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 12px; }
+    .pair figcaption { margin-top: 6px; }
+    table.match td:first-child { font-weight: 600; color: var(--ink); }
+    table.match td:last-child { color: var(--green); }
+    table.match tr.total td { background: #f1eadb; font-weight: 800; color: var(--green); }
+    .cta .btns { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn.ghost { background: transparent; color: var(--white); border: 2px solid var(--gold); }
+    .btn.ghost:hover { background: rgba(201,161,74,.15); }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a href="/" class="brand" aria-label="Sumanpa Academy home">
+        <div class="brand-mark"><img src="/logo-mask.png" alt="" /></div>
+        <div class="brand-name">Sumanpa <span>Academy</span></div>
+      </a>
+      <a href="/life" class="back">&larr; All Life articles</a>
+    </div>
+  </header>
+
+  <section class="head">
+    <div class="head-in">
+      <p class="eyebrow">Sumanpa Academy · 01 Life</p>
+      <h1>I Set Out to Stop Buying Peppers. Here Is What 7.6 Kg Taught Me.</h1>
+      <div class="meta">
+        <span><time datetime="2026-12-06">6 December 2026</time></span>
+        <a class="tag" href="/life#food">Food</a>
+        <div class="share"><button class="share-btn" type="button" aria-haspopup="true" aria-expanded="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>Share</button></div>
+      </div>
+    </div>
+  </section>
+  <div class="kente" aria-hidden="true"></div>
+
+  <article>
+    <p class="intro">Fifteen plants, one season, and a freezer full of habaneros and ghost peppers.</p>
+    <figure class="fig">
+      <img src="/images/life-peppers-harvest-bowl.jpg" alt="A hand holding a wooden bowl full of ripe red ghost peppers." />
+      <figcaption>The harvest, in the bowl.</figcaption>
+    </figure>
+
+    <p>Ghana National Farmers&rsquo; Day fell on December 4, and I could not think of a better moment to share what my little pepper patch taught me this year.</p>
+    <p>We got back to Canada from a family trip to Ghana on June 13, and four days later, on June 17, I was at the garden centre. I bought 12 red habanero plants and 3 red ghost pepper plants. They were half price, at $2.29 each instead of $4.59. My goal was simple: grow enough peppers that I would not have to buy any for the 2026/2027 winter. In a Ghanaian kitchen, that matters. Pepper sauce, stews, soups, and banku and &ldquo;moko&rdquo; do not run on hopes and dreams. They run on peppers!</p>
+    <figure class="fig narrow">
+      <img src="/images/life-peppers-receipt.jpg" alt="Garden centre receipt listing red habanero and red ghost pepper plants at $2.29 each." loading="lazy" />
+      <figcaption>The June 17 receipt: 12 habanero and 3 ghost pepper plants, half price at $2.29 each.</figcaption>
+    </figure>
+
+    <h2>What I wanted to learn</h2>
+    <p>I wanted answers to three questions. How much would I harvest? How long would it last in our kitchen? And could I save seeds from the best plants to grow again next year?</p>
+
+    <h2>July to September</h2>
+    <p>The harvest started in July with a small early picking. The big harvests came in late August and September, and everything went into the freezer as we picked it. September also brought slugs, a reminder that a garden is a living system and not a vending machine.</p>
+    <div class="fig pair" style="margin:32px 0 36px">
+      <figure style="margin:0"><img src="/images/life-peppers-ghost-green.jpg" alt="A green ghost pepper growing on the plant." loading="lazy" /><figcaption>A green ghost pepper on the plant.</figcaption></figure>
+      <figure style="margin:0"><img src="/images/life-peppers-slug.jpg" alt="A ripe orange pepper held in a hand, with a slug on it." loading="lazy" /><figcaption>A slug on a ripe pepper.</figcaption></figure>
+    </div>
+
+    <h2>The big harvests</h2>
+    <p>By late summer, the plants were producing faster than we could use them. Habaneros and ghost peppers ripened from green to yellow to orange to red, and nearly all of it went straight into the freezer.</p>
+    <div class="fig pair" style="margin:32px 0 36px">
+      <figure style="margin:0"><img src="/images/life-peppers-habanero-bowl.jpg" alt="A metal bowl full of ripe red habaneros." loading="lazy" /><figcaption>A bowl of ripe habaneros.</figcaption></figure>
+      <figure style="margin:0"><img src="/images/life-peppers-handful.jpg" alt="A hand holding freshly picked red ghost peppers." loading="lazy" /><figcaption>A handful from the garden.</figcaption></figure>
+    </div>
+    <div class="fig pair" style="margin:32px 0 36px">
+      <figure style="margin:0"><img src="/images/life-peppers-green-to-red.jpg" alt="A pile of peppers in green, yellow, orange and red." loading="lazy" /><figcaption>Green to red, all in one harvest.</figcaption></figure>
+      <figure style="margin:0"><img src="/images/life-peppers-big-harvest.jpg" alt="A large wooden bowl heaped with ripe peppers." loading="lazy" /><figcaption>A big harvest day.</figcaption></figure>
+    </div>
+
+    <h2>Into the freezer</h2>
+    <p>On December 6, I weighed what was left: 6.5 kg in the freezer. With the 1.1 kg we had already used, the season total comes to about <strong>7.6 kg, or 16.8 lb</strong>.</p>
+    <figure class="fig">
+      <img src="/images/life-peppers-freezer.jpg" alt="Freezer bags full of peppers on a kitchen counter next to a scale." loading="lazy" />
+      <figcaption>The freezer stash we hope will last until we grow again.</figcaption>
+    </figure>
+
+    <h2>Was it worth it?</h2>
+    <p>Yes, on the costs I recorded. The pepper plants cost about $38.82 after tax. Using loose Scotch bonnets as a grocery price benchmark, replacing 7.6 kg of peppers would cost about $101 to $134.</p>
+    <div class="table-wrap">
+      <table class="match">
+        <thead><tr><th scope="col">Measure</th><th scope="col">2026 result</th></tr></thead>
+        <tbody>
+          <tr><td>Pepper starts, estimated after tax</td><td>$38.82</td></tr>
+          <tr><td>Plant cost per kg harvested</td><td>$5.11 per kg</td></tr>
+          <tr><td>Loose Scotch bonnets at the grocery store</td><td>$13.23 to $17.61 per kg</td></tr>
+          <tr><td>Break-even household use at those prices</td><td>2.2 to 2.9 kg</td></tr>
+          <tr class="total"><td>Potential savings if the full harvest replaces purchases</td><td>$62 to $95</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Using about 3 kg of the 7.6 kg harvest in place of store-bought peppers covers the cost of the plants, even at the lower benchmark price. We had already used about 1.1 kg by the weigh-in, so roughly another 1.8 kg from the freezer gets us there.</p>
+    <p class="loop"><strong>A note on the numbers:</strong> I estimated the pepper share of tax from the June receipt and used Scotch bonnet prices as a stand-in for my mix. The savings count only the pepper plants. They leave out soil, water, other plants, and my time.</p>
+
+    <h2>What I would do differently</h2>
+    <p>The biggest lesson is also the most obvious one: start earlier. I knew going into the season that I was starting late. That Ghana trip is a story for another day, but it meant my plants did not go in the ground until the middle of June. I was on a mission, and I made time as fast as I could, but a late start still means a shorter season.</p>
+    <p>You can see it in the harvest. The first early picking came in July, and the big harvests only arrived in late August and September. I believe the yield could have improved with an earlier start, so the 7.6 kg is what a mid-June start delivered, not what this garden could do.</p>
+
+    <h2>Why this matters beyond my kitchen</h2>
+    <p>Agriculture was Ghana&rsquo;s largest employer in 2025, at 37.1% of employed persons, according to the Ghana Statistical Service. Chili pepper is also one of the country&rsquo;s three most produced vegetables, alongside tomato and onion. Peppers are not a side crop. They sit at the centre of the farm and the kitchen.</p>
+
+    <h2>What is next</h2>
+    <p>The real test is the winter. If the freezer lasts until spring, I will have met my goal. Three things are still open: making the freezer last, saving seeds from the best plants so the 2027 plant bill drops even lower, and starting earlier next season.</p>
+    <p>If you have a balcony, a backyard, or a few pots, try it. Start with the thing you buy most.</p>
+
+    <section class="cta">
+      <h2>Grow with us</h2>
+      <p>Curious about gardening? Follow us on Instagram, where we will be sharing the process of starting our 2027 gardening season. And join the Sumanpa Academy newsletter or book a private session.</p>
+      <div class="btns">
+        <a class="btn" href="https://www.instagram.com/sumanpaacademy" target="_blank" rel="noopener">Follow on Instagram</a>
+        <a class="btn ghost" href="/#join">Join the newsletter</a>
+        <a class="btn ghost" href="/#session">Book a private session</a>
+      </div>
+    </section>
+
+    <h2>Sources</h2>
+    <ul class="sources">
+      <li>Ghana Statistical Service, reported by the Ghana News Agency (gna.org.gh), November 24, 2026.</li>
+      <li>CGIAR, Ghana&rsquo;s chili market (cgspace.cgiar.org).</li>
+      <li>Pepper plant costs: June 17, 2026 garden centre receipt.</li>
+    </ul>
+  </article>
+
+  <div class="share-end">
+    <p>Know someone with a balcony and a love of pepper? Share this with them.</p>
+    <div class="share"><button class="share-btn light" type="button" aria-haspopup="true" aria-expanded="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>Share</button></div>
+  </div>
+
+  <div class="share-menu" id="share-menu" role="menu" hidden>
+    <button role="menuitem" data-act="copy">Copy link</button>
+    <a role="menuitem" data-act="whatsapp" target="_blank" rel="noopener">WhatsApp</a>
+    <a role="menuitem" data-act="facebook" target="_blank" rel="noopener">Facebook</a>
+    <a role="menuitem" data-act="x" target="_blank" rel="noopener">X (Twitter)</a>
+    <a role="menuitem" data-act="email">Email</a>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <nav class="more" aria-label="More articles">
+    <a href="/life">&larr; All Life articles</a>
+    <a href="/life#food">More on food &rarr;</a>
+  </nav>
+
+  <footer>
+    <div class="wrap">Questions? Message us on Instagram <a href="https://www.instagram.com/sumanpaacademy" target="_blank" rel="noopener">@sumanpaacademy</a></div>
+  </footer>
+  <script>
+    (function () {
+      const url = "https://www.sumanpaacademy.com/life/peppers";
+      const title = document.querySelector("h1").textContent.trim();
+      const text = title + " | Sumanpa Academy";
+      const menu = document.getElementById("share-menu");
+      const toast = document.getElementById("toast");
+      const enc = encodeURIComponent;
+      const links = {
+        whatsapp: "https://wa.me/?text=" + enc(text + " " + url),
+        facebook: "https://www.facebook.com/sharer/sharer.php?u=" + enc(url),
+        x: "https://twitter.com/intent/tweet?text=" + enc(text) + "&url=" + enc(url),
+        email: "mailto:?subject=" + enc(text) + "&body=" + enc("I thought you'd like this: " + url)
+      };
+      menu.querySelectorAll("a").forEach(a => a.href = links[a.dataset.act]);
+      let openBtn = null;
+
+      function showToast(msg) { toast.textContent = msg; toast.classList.add("show"); setTimeout(() => toast.classList.remove("show"), 2200); }
+      function closeMenu() { menu.hidden = true; if (openBtn) openBtn.setAttribute("aria-expanded", "false"); openBtn = null; }
+      async function copyLink() {
+        try { await navigator.clipboard.writeText(url); showToast("Link copied"); }
+        catch (e) { window.prompt ? showToast(url) : showToast(url); }
+      }
+
+      document.querySelectorAll(".share-btn").forEach(btn => btn.addEventListener("click", async (e) => {
+        e.stopPropagation();
+        if (navigator.share && matchMedia("(pointer: coarse)").matches) {
+          try { await navigator.share({ title: text, url }); } catch (err) {}
+          return;
+        }
+        if (openBtn === btn) return closeMenu();
+        const r = btn.getBoundingClientRect();
+        menu.hidden = false;
+        menu.style.top = (window.scrollY + r.bottom + 8) + "px";
+        menu.style.left = Math.max(12, Math.min(window.scrollX + r.left, window.scrollX + document.documentElement.clientWidth - menu.offsetWidth - 12)) + "px";
+        btn.setAttribute("aria-expanded", "true");
+        openBtn = btn;
+        menu.querySelector("button").focus();
+      }));
+      menu.querySelector('[data-act="copy"]').addEventListener("click", () => { copyLink(); closeMenu(); });
+      menu.querySelectorAll("a").forEach(a => a.addEventListener("click", closeMenu));
+      document.addEventListener("click", (e) => { if (!menu.contains(e.target)) closeMenu(); });
+      document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeMenu(); });
+    })();
+  </script>
+</body>
+</html>
