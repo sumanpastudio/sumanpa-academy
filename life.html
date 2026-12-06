@@ -64,6 +64,7 @@
     @media (max-width: 900px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     @media (max-width: 600px) { .grid { grid-template-columns: 1fr; } .hero { padding: 52px 0 28px; } }
   </style>
+  <link rel="stylesheet" href="/motion.css" />
 </head>
 <body>
   <header class="nav">
@@ -150,5 +151,7 @@
     const startChip = document.querySelector(`.chip[data-tag="${start}"]`);
     if (startChip) startChip.click(); else render("all");
   </script>
+  <script src="/articles.js" defer></script>
+  <script src="/motion.js" defer></script>
 </body>
 </html>

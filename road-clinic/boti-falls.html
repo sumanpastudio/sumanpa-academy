@@ -118,6 +118,7 @@
     .cta .contact { margin: 16px 0 0; font-size: 14px; color: #e9e0d2; }
     @media (max-width: 560px) { .row3 { grid-template-columns: 1fr 1fr; } .row3 img:first-child { grid-column: 1 / -1; aspect-ratio: 4 / 3; } }
   </style>
+  <link rel="stylesheet" href="/motion.css" />
 </head>
 <body>
   <header class="nav">
@@ -258,5 +259,7 @@
       document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeMenu(); });
     })();
   </script>
+  <script src="/articles.js" defer></script>
+  <script src="/motion.js" defer></script>
 </body>
 </html>
