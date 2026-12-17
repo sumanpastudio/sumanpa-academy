@@ -89,6 +89,7 @@
   <main class="wrap">
     <div class="filters" role="group" aria-label="Filter articles by topic">
       <button class="chip" data-tag="all" aria-pressed="true">All</button>
+      <button class="chip" data-tag="koforidua" aria-pressed="false">Koforidua</button>
       <button class="chip" data-tag="boti-falls" aria-pressed="false">Boti Falls</button>
     </div>
     <div class="grid" id="articles"></div>
@@ -103,6 +104,14 @@
     // tags: "fitness", "food", "personal-growth"
     const ARTICLES = [
       {
+        title: "The Sand, the Drain and the Coconut Husks",
+        url: "/road-clinic/sand-drain-coconut",
+        date: "16 December 2026",
+        tags: ["koforidua"],
+        excerpt: "Sand keeps washing into a drain in Koforidua, and people sell it. Could coconut husks, made into coir logs and mats, hold the soil in place?",
+        cover: "/images/road-clinic-koforidua-cover.jpg"
+      },
+      {
         title: "The Roads I Cannot Stop Seeing",
         url: "/road-clinic/boti-falls",
         date: "2 December 2026",
@@ -112,7 +121,7 @@
       }
     ];
 
-    const TAG_NAMES = { "boti-falls": "Boti Falls" };
+    const TAG_NAMES = { "koforidua": "Koforidua", "boti-falls": "Boti Falls" };
     const esc = (s) => String(s).replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
     const grid = document.getElementById("articles");
 

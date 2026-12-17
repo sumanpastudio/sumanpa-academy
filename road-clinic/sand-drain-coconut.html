@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Sand, the Drain and the Coconut Husks | The Road Clinic | Sumanpa Academy</title>
+  <meta name="description" content="Sand keeps washing into a drain in Koforidua, and people sell it. Could coconut husks, made into coir logs and mats, hold the soil in place?" />
+  <meta name="theme-color" content="#1f5c3a" />
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="icon" href="/icon-192.png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <!-- Nunito Sans is a backup for devices without Avenir -->
+  <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,wght@0,400;0,600;0,800;0,900;1,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --green: #1f5c3a; --green-deep: #153f28; --green-light: #2c7a4f;
+      --gold: #c9a14a; --gold-dark: #a9842f;
+      --brown: #2a1c12; --brown-line: #4a3526;
+      --black: #0d0b09; --white: #ffffff; --muted: #d9cfc4;
+      --paper: #faf7f0; --ink: #2a1c12; --ink-soft: #5c4a3b;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: "Avenir", "Avenir Next", "Nunito Sans", "Segoe UI", sans-serif; line-height: 1.7; -webkit-font-smoothing: antialiased; }
+    a { color: var(--green); }
+    img { max-width: 100%; display: block; }
+    .wrap { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 22px; }
+    .kente { height: 10px; background: repeating-linear-gradient(90deg, var(--gold) 0 40px, var(--black) 40px 52px, var(--green-light) 52px 92px, var(--black) 92px 104px, var(--gold) 104px 120px, var(--brown) 120px 160px); }
+
+    header.nav { position: sticky; top: 0; z-index: 50; background: rgba(13,11,9,.94); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid rgba(201,161,74,.18); color: var(--white); }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 66px; }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--white); }
+    .brand-mark { width: 36px; height: 36px; border-radius: 9px; background: var(--green); border: 1px solid var(--gold); display: grid; place-items: center; }
+    .brand-mark img { width: 20px; height: 30px; object-fit: contain; }
+    .brand-name { font-weight: 900; font-size: 17px; }
+    .brand-name span { color: var(--gold); }
+    .back { text-decoration: none; color: var(--muted); font-weight: 700; font-size: 15px; }
+    .back:hover { color: var(--gold); }
+
+    .head { background: linear-gradient(160deg, var(--green-deep), var(--black) 80%); color: var(--white); padding: 64px 0 52px; }
+    .head-in { max-width: 760px; margin: 0 auto; padding: 0 22px; }
+    .eyebrow { color: var(--gold); font-weight: 800; letter-spacing: .2em; text-transform: uppercase; font-size: 12px; margin: 0 0 14px; }
+    h1 { font-size: clamp(32px, 5vw, 50px); line-height: 1.12; margin: 0 0 18px; font-weight: 900; }
+    .meta { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; color: var(--muted); font-size: 14px; font-weight: 600; }
+    .tag { font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--gold); background: rgba(201,161,74,.16); padding: 4px 10px; border-radius: 999px; text-decoration: none; }
+
+    article { max-width: 760px; margin: 0 auto; padding: 48px 22px 24px; font-size: 18px; }
+    article p { margin: 0 0 20px; }
+    .intro { font-size: 20px; line-height: 1.65; color: var(--ink); }
+    article h2 { color: var(--green); font-size: 30px; line-height: 1.2; font-weight: 900; margin: 52px 0 16px; }
+    article h3 { color: var(--green); font-size: 21px; line-height: 1.3; font-weight: 800; margin: 36px 0 10px; }
+    strong { font-weight: 800; }
+
+    .slide { max-width: 480px; margin: 36px auto; padding: 0 22px; }
+    .slide.in-article { padding: 0; margin: 32px auto 36px; }
+    .slide img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 16px; box-shadow: 0 14px 34px rgba(42,28,18,.18); }
+    .photos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 36px auto; max-width: 1000px; padding: 0 22px; }
+    .photos img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 14px; }
+
+    .learn { display: grid; grid-template-columns: minmax(0, 1fr) 220px; gap: 26px; align-items: start; margin: 8px 0 20px; }
+    .learn img { border-radius: 14px; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+    .callout { background: #f1eadb; border-radius: 14px; padding: 18px 20px; margin: 0; font-size: 17px; }
+
+    .cta { background: var(--green); color: var(--white); border-radius: 20px; padding: 32px; margin: 52px 0 24px; border-bottom: 4px solid var(--gold); }
+    .cta h2 { color: var(--white); margin: 0 0 10px; }
+    .cta p { color: #e9e0d2; margin: 0 0 20px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 12px 24px; border-radius: 999px; background: var(--gold); color: var(--black); font-weight: 800; font-size: 16px; text-decoration: none; }
+    .btn:hover { background: var(--gold-dark); }
+    .note { font-size: 14px; color: var(--ink-soft); border-top: 1px solid #e4dccd; padding-top: 16px; margin-top: 28px; }
+
+    .more { max-width: 760px; margin: 0 auto 64px; padding: 0 22px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .more a { font-weight: 800; text-decoration: none; color: var(--green); }
+    .more a:hover { color: var(--gold-dark); }
+
+    .share { display: inline-flex; }
+    .share-btn { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 8px 16px; border-radius: 999px; border: 2px solid rgba(255,255,255,.3); background: transparent; color: var(--white); font: inherit; font-size: 14px; font-weight: 800; cursor: pointer; }
+    .share-btn:hover { border-color: var(--gold); color: var(--gold); }
+    .share-btn.light { border-color: var(--green); color: var(--green); min-height: 48px; padding: 10px 22px; font-size: 15px; }
+    .share-btn.light:hover { background: var(--green); color: var(--white); }
+    .share-end { max-width: 760px; margin: 0 auto 40px; padding: 24px 22px 0; text-align: center; border-top: 1px solid #e4dccd; }
+    .share-end p { margin: 0 0 14px; font-weight: 700; color: var(--ink); }
+    .share-menu { position: absolute; z-index: 100; min-width: 200px; background: var(--white); color: var(--ink); border-radius: 14px; box-shadow: 0 16px 40px rgba(0,0,0,.25); padding: 6px; display: flex; flex-direction: column; }
+    .share-menu[hidden] { display: none; }
+    .share-menu button, .share-menu a { display: block; text-align: left; background: none; border: none; font: inherit; font-size: 15px; font-weight: 700; color: var(--ink); text-decoration: none; padding: 12px 14px; border-radius: 10px; cursor: pointer; min-height: 44px; }
+    .share-menu button:hover, .share-menu a:hover { background: #f1eadb; color: var(--green); }
+    .toast { position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%) translateY(20px); background: var(--green); color: var(--white); border-bottom: 3px solid var(--gold); padding: 12px 22px; border-radius: 999px; font-weight: 800; font-size: 15px; opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; z-index: 200; }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    footer { background: var(--black); color: var(--muted); padding: 34px 0; font-size: 14px; }
+    footer a { color: var(--gold); font-weight: 800; text-decoration: none; }
+
+    @media (max-width: 700px) {
+      article { font-size: 17px; }
+      .intro { font-size: 18px; }
+      .photos { grid-template-columns: 1fr; max-width: 480px; }
+      .learn { grid-template-columns: 1fr; }
+      .learn img { max-width: 280px; }
+      .cta { padding: 24px; }
+    }
+    figure.fig { margin: 32px 0 36px; }
+    figure.fig img { width: 100%; border-radius: 14px; }
+    figure.fig.narrow { max-width: 460px; margin-left: auto; margin-right: auto; }
+    figure.fig .fig-title { color: var(--green); font-weight: 800; font-size: 17px; margin: 0 0 12px; }
+    figcaption { font-size: 14px; color: var(--ink-soft); font-style: italic; margin-top: 10px; line-height: 1.5; }
+    .chart-box { background: #ffffff; border: 1px solid #e4dccd; border-radius: 14px; padding: 18px; }
+    .chart-box img { border-radius: 0; }
+    article ul, article ol { margin: 0 0 22px; padding-left: 24px; }
+    article li { margin: 0 0 12px; }
+    .loop { background: #f1eadb; border-left: 0; border-radius: 14px; padding: 18px 20px; margin: 8px 0 22px; }
+    .loop strong { color: var(--green); }
+    .sources { font-size: 15px; color: var(--ink-soft); }
+    .sources li { margin-bottom: 10px; }
+    .row3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .row3 img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 12px; }
+    .cta .btns { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn.ghost { background: transparent; color: var(--white); border: 2px solid var(--gold); }
+    .btn.ghost:hover { background: rgba(201,161,74,.15); }
+    .cta .contact { margin: 16px 0 0; font-size: 14px; color: #e9e0d2; }
+    @media (max-width: 560px) { .row3 { grid-template-columns: 1fr 1fr; } .row3 img:first-child { grid-column: 1 / -1; aspect-ratio: 4 / 3; } }
+  </style>
+  <link rel="stylesheet" href="/motion.css" />
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a href="/" class="brand" aria-label="Sumanpa Academy home">
+        <div class="brand-mark"><img src="/logo-mask.png" alt="" /></div>
+        <div class="brand-name">Sumanpa <span>Academy</span></div>
+      </a>
+      <a href="/road-clinic" class="back">&larr; All Road Clinic articles</a>
+    </div>
+  </header>
+
+  <section class="head">
+    <div class="head-in">
+      <p class="eyebrow">Sumanpa Academy · 04 The Road Clinic</p>
+      <h1>The Sand, the Drain and the Coconut Husks</h1>
+      <div class="meta">
+        <span><time datetime="2026-12-16">16 December 2026</time></span>
+        <a class="tag" href="/road-clinic#koforidua">Koforidua</a>
+        <div class="share"><button class="share-btn" type="button" aria-haspopup="true" aria-expanded="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>Share</button></div>
+      </div>
+    </div>
+  </section>
+  <div class="kente" aria-hidden="true"></div>
+
+  <article>
+    <h2 style="margin-top:0">The Road</h2>
+    <figure class="fig narrow">
+      <img src="/images/road-koforidua-drain.jpg" alt="A concrete drain beside a road in Koforidua, with standing water in it and a long pile of sand along the road edge." />
+      <figcaption>Sand dug out of the drain, piled beside it on the road edge</figcaption>
+    </figure>
+    <p class="intro">In Koforidua, the capital of Ghana&rsquo;s Eastern Region, I photographed a concrete drain running beside the road. Sand was piled along the road edge beside it and spilling onto the pavement, with water standing in the drain. After heavy rain had washed sand into the drain, local people had cleared it out by hand. This was near Tasty Kings Fast Food, in the Pipeline area of the city. I took these photos in June 2026, while visiting Ghana with my family.</p>
+    <p>What caught my attention next is that some people collect that sand and sell it. A real problem, erosion, has quietly turned into a small business.</p>
+
+    <h2>Diagnosis</h2>
+    <p>Sand on a road edge is soil that has left the ground beside or above it. Rain loosens bare soil, runoff carries it downhill, and a drain is where it ends up. Once a drain fills with sediment, water stops flowing. It stands, spills onto the road and soaks the layers underneath, and that is how a drainage problem becomes a road problem.</p>
+    <p>The sand comes from many places, but mostly from nearby construction sites and from sand that has already been dug out of the drain. In my photo, stacked building blocks sit by the road, a sign of building work close by. The second source is the sneaky one. The sand cleared from the drain is left in a pile beside it, so the next rain, or the next passing truck, sends it straight back in.</p>
+    <p class="loop">The sand business deserves a closer look. The people who dig out the drain keep the water moving for free, and they earn from it. But their income depends on the sand continuing to wash in. <strong>Any real fix has to include them.</strong></p>
+
+    <h2>The Fix</h2>
+    <p>The second thing I noticed in Koforidua was a pile of coconut husks at a roadside stall, right next to an open drain. The husk is where coir comes from, the fibre that is spun and wrapped into erosion control logs and woven into mats. Laid across a slope and staked, a coir log slows the water and holds the soil while grass takes root.</p>
+    <figure class="fig narrow">
+      <img src="/images/road-koforidua-husks.jpg" alt="Coconut husks and whole coconuts piled around a roadside stall, beside an open drain." loading="lazy" />
+      <figcaption>Coconut husks piled at a roadside stall, beside an open drain</figcaption>
+    </figure>
+    <p>This is not a new idea. In a field trial in Kerala, India, coir geotextile combined with grass was found to be an effective way to protect steep slopes from erosion. Coir mats typically hold the soil for four to five years while the vegetation establishes, and then they biodegrade.</p>
+    <p>The supply is already here. Ghana produced about 412,000 tonnes of coconuts in 2020, and one Ghanaian study found that 62 to 65 percent of the whole fruit ends up as waste. A KNUST study notes that this husk waste blocks waterways and breeds mosquitoes. Ghanaian companies already turn husks into cocopeat and other products, so the skills exist.</p>
+    <p class="callout"><strong>One caution.</strong> A loose pile of raw husks is not the fix, and husks dumped in a drain make things worse. The fix is processed husk, made into logs and mats, installed on the eroding slope and planted. I have not tested this in Koforidua. The method is proven elsewhere, and a small pilot would show how it performs with local husks, soils and rains.</p>
+
+    <h2>Built to Last</h2>
+    <p>Coir does its job for a few years, then the plants take over. That only works if someone keeps watch: checking the logs after heavy rain, replanting bare patches and clearing the drain before the next season. A fix that nobody maintains becomes the next problem.</p>
+
+    <h2>The Corps Connection</h2>
+    <p>This is the kind of work a trained local crew can do. In my proposal for the <a href="/road-clinic/boti-falls">Ghana Community Road Repair Corps</a>, district teams clear drains, repair shoulders and record road condition. Add husk collection, log making and slope planting, and you have local jobs built on a local waste. The people who clear sand from drains today already know where it comes from and where it goes. They are the natural people to hire.</p>
+
+    <section class="cta">
+      <h2>Your turn</h2>
+      <p>Do you know a drain or road edge where sand keeps washing in? Send us a photo of a road you rely on. Want to talk it through? Book a private session with me.</p>
+      <div class="btns">
+        <a class="btn" href="/#session">Book a private session</a>
+        <a class="btn ghost" href="https://www.instagram.com/sumanpaacademy" target="_blank" rel="noopener">Send a photo on Instagram</a>
+      </div>
+      <p class="contact">@sumanpaacademy · sumanpaacademy@gmail.com</p>
+    </section>
+
+    <h2>Sources</h2>
+    <ul class="sources">
+      <li>Coir geotextile and grass for slope protection, Kerala field trial (Hydrology and Earth System Sciences, 2006)</li>
+      <li>Coir Board of India: coir geotextiles and erosion control (EGU 2008 abstract)</li>
+      <li>GhanaWeb: Coconut, the cocoa of Southern Volta (GEPA production figures)</li>
+      <li>Energies (2020): coconut waste proportions and energy content in Ghana</li>
+      <li>KNUST: Analysis of emissions and energy content of coconut husk</li>
+      <li>UNEP SwitchAfricaGreen: Fibrewealth, a Ghanaian company making cocopeat from coconut husk</li>
+    </ul>
+  </article>
+
+  <div class="share-end">
+    <p>Know someone in Koforidua, or anyone who works on Ghana&rsquo;s roads? Share this with them.</p>
+    <div class="share"><button class="share-btn light" type="button" aria-haspopup="true" aria-expanded="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>Share</button></div>
+  </div>
+
+  <div class="share-menu" id="share-menu" role="menu" hidden>
+    <button role="menuitem" data-act="copy">Copy link</button>
+    <a role="menuitem" data-act="whatsapp" target="_blank" rel="noopener">WhatsApp</a>
+    <a role="menuitem" data-act="facebook" target="_blank" rel="noopener">Facebook</a>
+    <a role="menuitem" data-act="x" target="_blank" rel="noopener">X (Twitter)</a>
+    <a role="menuitem" data-act="email">Email</a>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <nav class="more" aria-label="More articles">
+    <a href="/road-clinic">&larr; All Road Clinic articles</a>
+    <a href="/world">Read our World articles &rarr;</a>
+  </nav>
+
+  <footer>
+    <div class="wrap">Questions? Message us on Instagram <a href="https://www.instagram.com/sumanpaacademy" target="_blank" rel="noopener">@sumanpaacademy</a></div>
+  </footer>
+  <script>
+    (function () {
+      const url = "https://www.sumanpaacademy.com/road-clinic/sand-drain-coconut";
+      const title = document.querySelector("h1").textContent.trim();
+      const text = title + " | Sumanpa Academy";
+      const menu = document.getElementById("share-menu");
+      const toast = document.getElementById("toast");
+      const enc = encodeURIComponent;
+      const links = {
+        whatsapp: "https://wa.me/?text=" + enc(text + " " + url),
+        facebook: "https://www.facebook.com/sharer/sharer.php?u=" + enc(url),
+        x: "https://twitter.com/intent/tweet?text=" + enc(text) + "&url=" + enc(url),
+        email: "mailto:?subject=" + enc(text) + "&body=" + enc("I thought you'd like this: " + url)
+      };
+      menu.querySelectorAll("a").forEach(a => a.href = links[a.dataset.act]);
+      let openBtn = null;
+
+      function showToast(msg) { toast.textContent = msg; toast.classList.add("show"); setTimeout(() => toast.classList.remove("show"), 2200); }
+      function closeMenu() { menu.hidden = true; if (openBtn) openBtn.setAttribute("aria-expanded", "false"); openBtn = null; }
+      async function copyLink() {
+        try { await navigator.clipboard.writeText(url); showToast("Link copied"); }
+        catch (e) { window.prompt ? showToast(url) : showToast(url); }
+      }
+
+      document.querySelectorAll(".share-btn").forEach(btn => btn.addEventListener("click", async (e) => {
+        e.stopPropagation();
+        if (navigator.share && matchMedia("(pointer: coarse)").matches) {
+          try { await navigator.share({ title: text, url }); } catch (err) {}
+          return;
+        }
+        if (openBtn === btn) return closeMenu();
+        const r = btn.getBoundingClientRect();
+        menu.hidden = false;
+        menu.style.top = (window.scrollY + r.bottom + 8) + "px";
+        menu.style.left = Math.max(12, Math.min(window.scrollX + r.left, window.scrollX + document.documentElement.clientWidth - menu.offsetWidth - 12)) + "px";
+        btn.setAttribute("aria-expanded", "true");
+        openBtn = btn;
+        menu.querySelector("button").focus();
+      }));
+      menu.querySelector('[data-act="copy"]').addEventListener("click", () => { copyLink(); closeMenu(); });
+      menu.querySelectorAll("a").forEach(a => a.addEventListener("click", closeMenu));
+      document.addEventListener("click", (e) => { if (!menu.contains(e.target)) closeMenu(); });
+      document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeMenu(); });
+    })();
+  </script>
+  <script src="/articles.js" defer></script>
+  <script src="/motion.js" defer></script>
+</body>
+</html>
