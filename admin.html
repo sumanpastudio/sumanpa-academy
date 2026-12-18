@@ -9,6 +9,7 @@
   <link rel="icon" href="/icon-192.png" />
   <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;800;900&display=swap" rel="stylesheet" />
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="/articles.js"></script>
   <style>
     :root {
       --green:#1f5c3a; --green-deep:#153f28; --green-light:#2c7a4f; --gold:#c9a14a; --gold-dark:#a9842f;
@@ -78,6 +79,22 @@
     .pill.on { background:rgba(44,122,79,.35); color:var(--ok); }
     .pill.off { background:rgba(242,160,140,.15); color:var(--error); }
     .pill.mid { background:rgba(201,161,74,.18); color:var(--gold); }
+    .vstats { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; margin:18px 0 26px; }
+    .vh { font-size:15px; font-weight:900; margin:0 0 12px; color:var(--white); }
+    .vchart { display:flex; align-items:flex-end; gap:3px; height:170px; padding:10px 0 0; border-bottom:1px solid var(--line); margin-bottom:6px; }
+    .vchart .bar { flex:1 1 0; min-width:0; background:var(--gold); border-radius:4px 4px 0 0; position:relative; min-height:2px; }
+    .vchart .bar.zero { background:var(--line); }
+    .vchart .bar:hover { background:#e0bb5f; }
+    .vaxis { display:flex; justify-content:space-between; color:var(--muted); font-size:12px; margin-bottom:28px; }
+    .vgrid { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:28px; }
+    .vrow { margin-bottom:10px; }
+    .vrow .top { display:flex; justify-content:space-between; gap:10px; font-size:14px; margin-bottom:4px; }
+    .vrow .top span:first-child { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+    .vrow .top b { color:var(--gold); }
+    .vrow .track { height:8px; background:rgba(255,255,255,.08); border-radius:99px; overflow:hidden; }
+    .vrow .fill { height:100%; background:var(--green); border-right:3px solid var(--gold); border-radius:99px; }
+    select { padding:10px 12px; border-radius:10px; border:2px solid transparent; background:var(--white); color:var(--black); font:inherit; font-size:15px; font-weight:700; min-height:44px; }
+    @media (max-width: 760px) { .vstats { grid-template-columns:1fr 1fr; } .vgrid { grid-template-columns:1fr; } }
     .empty { color:var(--muted); text-align:center; padding:30px 10px; }
     .note { color:var(--muted); font-size:13px; }
 
@@ -154,6 +171,7 @@
         <button class="tab" data-tab="write">Write newsletter</button>
         <button class="tab" data-tab="sent">Sent</button>
         <button class="tab" data-tab="activity">Email activity</button>
+        <button class="tab" data-tab="visits">Website visitors</button>
       </nav>
 
       <!-- Subscribers -->
@@ -244,6 +262,40 @@
           </table>
         </div>
       </section>
+      <!-- Website visitors -->
+      <section class="panel hidden" id="tab-visits">
+        <div class="tools">
+          <p class="note" style="margin:0">Visits to sumanpaacademy.com. No names or addresses are collected; each browser gets a random code so we can count unique visitors.</p>
+          <div class="actions">
+            <select id="v_range" aria-label="Time period">
+              <option value="1">Today</option>
+              <option value="7">Last 7 days</option>
+              <option value="30" selected>Last 30 days</option>
+              <option value="90">Last 90 days</option>
+            </select>
+            <button class="btn btn-ghost" id="v_refresh">Refresh</button>
+          </div>
+        </div>
+        <div class="vstats">
+          <div class="stat"><div class="k">Visits today</div><div class="v" id="v_today">–</div></div>
+          <div class="stat"><div class="k">Page views</div><div class="v" id="v_views">–</div></div>
+          <div class="stat"><div class="k">Unique visitors</div><div class="v" id="v_unique">–</div></div>
+          <div class="stat"><div class="k">On phones</div><div class="v" id="v_phone">–</div></div>
+        </div>
+        <h3 class="vh">Visits per day</h3>
+        <div class="vchart" id="v_chart"><p class="empty">Loading…</p></div>
+        <div class="vgrid">
+          <div>
+            <h3 class="vh">Most visited pages</h3>
+            <div id="v_pages"></div>
+          </div>
+          <div>
+            <h3 class="vh">Where visitors came from</h3>
+            <div id="v_refs"></div>
+          </div>
+        </div>
+        <p class="msg" id="v_msg"></p>
+      </section>
     </main>
   </div>
 
@@ -297,7 +349,7 @@
     // ---------- Tabs ----------
     document.querySelectorAll(".tab").forEach(t => t.addEventListener("click", () => {
       document.querySelectorAll(".tab").forEach(x => x.classList.toggle("on", x === t));
-      ["subs", "book", "write", "sent", "activity"].forEach(n => $("tab-" + n).classList.toggle("hidden", n !== t.dataset.tab));
+      ["subs", "book", "write", "sent", "activity", "visits"].forEach(n => $("tab-" + n).classList.toggle("hidden", n !== t.dataset.tab));
     }));
 
     // ---------- Data ----------
@@ -378,6 +430,62 @@
       if (error) { m.className = "msg err"; m.textContent = "Sync failed: " + error; return; }
       m.className = "msg ok"; m.textContent = `Done: ${data.synced} of ${data.total} subscribers are now in Resend too.`;
     });
+
+
+    // ---------- Website visitors ----------
+    const PAGE_NAMES = { "/": "Home page", "/life": "Life", "/business": "Business", "/world": "The World", "/road-clinic": "The Road Clinic", "/newsletters": "Past newsletters" };
+    const pageName = (p) => {
+      if (PAGE_NAMES[p]) return PAGE_NAMES[p];
+      const a = (window.SUMANPA_ARTICLES || []).find(x => x.url === p);
+      return a ? a.title : p;
+    };
+    const dayKey = (d) => { const x = new Date(d); return x.getFullYear() + "-" + String(x.getMonth() + 1).padStart(2, "0") + "-" + String(x.getDate()).padStart(2, "0"); };
+    function barList(el, counts, total, label) {
+      const merged = {};
+      Object.entries(counts).forEach(([k, n]) => { const L = label(k); merged[L] = (merged[L] || 0) + n; });
+      const rows = Object.entries(merged).sort((a, b) => b[1] - a[1]).slice(0, 10);
+      if (!rows.length) { el.innerHTML = '<p class="empty">Nothing yet.</p>'; return; }
+      const max = rows[0][1];
+      el.innerHTML = rows.map(([k, n]) => `<div class="vrow"><div class="top"><span title="${esc(k)}">${esc(k)}</span><b>${n}</b></div><div class="track"><div class="fill" style="width:${Math.max(3, n / max * 100)}%"></div></div></div>`).join("");
+    }
+    async function loadVisits() {
+      const days = +$("v_range").value;
+      const start = new Date(); start.setHours(0, 0, 0, 0); start.setDate(start.getDate() - (days - 1));
+      $("v_chart").innerHTML = '<p class="empty">Loading…</p>'; $("v_msg").textContent = "";
+      let rows = [], from = 0;
+      while (true) {
+        const { data, error } = await sb.from("page_views").select("path,referrer,visitor,device,created_at").gte("created_at", start.toISOString()).order("created_at", { ascending: true }).range(from, from + 999);
+        if (error) { $("v_chart").innerHTML = `<p class="empty">Couldn't load visits: ${esc(error.message)}</p>`; return; }
+        rows = rows.concat(data || []);
+        if (!data || data.length < 1000) break;
+        from += 1000;
+      }
+      const today = dayKey(new Date());
+      $("v_today").textContent = rows.filter(r => dayKey(r.created_at) === today).length;
+      $("v_views").textContent = rows.length;
+      $("v_unique").textContent = new Set(rows.map(r => r.visitor || r.created_at)).size;
+      const phones = rows.filter(r => r.device === "phone" || r.device === "tablet").length;
+      $("v_phone").textContent = rows.length ? Math.round(phones / rows.length * 100) + "%" : "–";
+      // chart
+      const per = {};
+      rows.forEach(r => { const k = dayKey(r.created_at); per[k] = (per[k] || 0) + 1; });
+      const keys = [];
+      for (let i = 0; i < days; i++) { const d = new Date(start); d.setDate(start.getDate() + i); keys.push(dayKey(d)); }
+      const max = Math.max(1, ...keys.map(k => per[k] || 0));
+      const label = (k) => new Date(k + "T12:00:00").toLocaleDateString(undefined, { day: "numeric", month: "short" });
+      $("v_chart").innerHTML = keys.map(k => { const n = per[k] || 0; return `<div class="bar${n ? "" : " zero"}" style="height:${Math.max(1, n / max * 100)}%" title="${label(k)}: ${n} visit${n === 1 ? "" : "s"}"></div>`; }).join("");
+      document.querySelectorAll(".vaxis").forEach(x => x.remove());
+      $("v_chart").insertAdjacentHTML("afterend", `<div class="vaxis"><span>${label(keys[0])}</span><span>${label(keys[keys.length - 1])}</span></div>`);
+      // lists
+      const pages = {}, refs = {};
+      rows.forEach(r => { pages[r.path] = (pages[r.path] || 0) + 1; const s = r.referrer || "direct"; refs[s] = (refs[s] || 0) + 1; });
+      barList($("v_pages"), pages, rows.length, pageName);
+      const REF_NAMES = { direct: "Typed the address / app / QR code", "instagram.com": "Instagram", "l.instagram.com": "Instagram", "facebook.com": "Facebook", "m.facebook.com": "Facebook", "l.facebook.com": "Facebook", "google.com": "Google search", "t.co": "X (Twitter)", "qr": "QR code" };
+      barList($("v_refs"), refs, rows.length, k => REF_NAMES[k] || k);
+    }
+    $("v_refresh").addEventListener("click", loadVisits);
+    $("v_range").addEventListener("change", loadVisits);
+    document.querySelector('[data-tab="visits"]').addEventListener("click", loadVisits);
 
     // ---------- Write & preview ----------
     try { $("w_addr").value = localStorage.getItem("sa_addr") || ""; } catch (e) {}
