@@ -1,5 +1,5 @@
 // Sumanpa Academy app: keeps the site available offline after the first visit.
-const CACHE = "sumanpa-v7";
+const CACHE = "sumanpa-v8";
 const FILES = ["/", "/index.html", "/manifest.json", "/icon-192.png", "/icon-512.png", "/logo-mask.png"];
 
 self.addEventListener("install", (e) => {
@@ -20,6 +20,8 @@ self.addEventListener("activate", (e) => {
 self.addEventListener("fetch", (e) => {
   const req = e.request;
   if (req.method !== "GET" || new URL(req.url).origin !== location.origin) return;
+  // Let videos stream straight from the internet (they are large and use partial requests).
+  if (new URL(req.url).pathname.startsWith("/videos/") || req.headers.has("range")) return;
   e.respondWith(
     fetch(req)
       .then((res) => {
