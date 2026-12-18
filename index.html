@@ -513,6 +513,60 @@
     </section>
 
     <!-- NEWSLETTER -->
+    <!-- PICTURES -->
+    <section class="gallery-band" aria-label="Pictures">
+      <style>
+        .gallery-band { padding-top: 0; }
+        .gl-wrap { position: relative; }
+        .gl-track { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; -webkit-overflow-scrolling: touch; padding-bottom: 4px; }
+        .gl-track::-webkit-scrollbar { display: none; }
+        .gl-slide { flex: 0 0 calc((100% - 28px) / 3); min-width: 0; margin: 0; scroll-snap-align: start; border-radius: 18px; overflow: hidden; background: var(--brown); border: 1px solid var(--brown-line); }
+        .gl-slide img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; }
+        .gl-dots { display: flex; justify-content: center; gap: 4px; margin-top: 14px; }
+        .gl-dots button { width: 32px; height: 32px; border: 0; background: none; padding: 0; cursor: pointer; display: grid; place-items: center; }
+        .gl-dots button::before { content: ""; width: 9px; height: 9px; border-radius: 99px; background: rgba(255,255,255,.28); transition: width .3s, background .3s; }
+        .gl-dots button.on::before { width: 26px; background: var(--gold); }
+        .gl-arrow { position: absolute; top: 50%; transform: translateY(-50%); width: 46px; height: 46px; border-radius: 99px; border: 1px solid rgba(255,255,255,.3); background: rgba(13,11,9,.7); color: #fff; font-size: 22px; cursor: pointer; display: grid; place-items: center; }
+        .gl-arrow:hover { border-color: var(--gold); color: var(--gold); }
+        .gl-prev { left: -10px; } .gl-next { right: -10px; }
+        @media (max-width: 900px) { .gl-slide { flex-basis: 86%; } .gl-arrow { display: none; } }
+      </style>
+      <div class="wrap">
+        <div class="gl-wrap">
+          <div class="gl-track" id="gl-track">
+          <figure class="gl-slide"><img src="/images/sankofa-1.jpg" alt="Dr. Amma Agbedor giving the keynote at the Aburi Girls 80th anniversary. Sankofa: go back and fetch it." width="1080" height="1350" loading="lazy" decoding="async" /></figure>
+          <figure class="gl-slide"><img src="/images/sankofa-2.jpg" alt="01, Know your name: Your roots are not baggage. They are your foundation." width="1080" height="1350" loading="lazy" decoding="async" /></figure>
+          <figure class="gl-slide"><img src="/images/sankofa-3.jpg" alt="02, Stay curious: You do not need to feel ready. You need to take the seat anyway." width="1080" height="1350" loading="lazy" decoding="async" /></figure>
+          <figure class="gl-slide"><img src="/images/sankofa-4.jpg" alt="03, Protect your body: Ambition is a long road, and you need a body that can carry it." width="1080" height="1350" loading="lazy" decoding="async" /></figure>
+          <figure class="gl-slide"><img src="/images/sankofa-5.jpg" alt="04, Lift as you climb: A door opened for only one person is wasted." width="1080" height="1350" loading="lazy" decoding="async" /></figure>
+          </div>
+          <button class="gl-arrow gl-prev" type="button" aria-label="Previous picture">&larr;</button>
+          <button class="gl-arrow gl-next" type="button" aria-label="Next picture">&rarr;</button>
+        </div>
+        <div class="gl-dots" id="gl-dots"></div>
+      </div>
+      <script>
+        (function () {
+          const track = document.getElementById("gl-track"), dots = document.getElementById("gl-dots");
+          const slides = [...track.children];
+          slides.forEach((sl, i) => {
+            const b = document.createElement("button");
+            b.type = "button"; b.setAttribute("aria-label", "Picture " + (i + 1));
+            b.addEventListener("click", () => go(i));
+            dots.appendChild(b);
+          });
+          const left = (i) => slides[i].offsetLeft - track.offsetLeft;
+          function go(i) { i = Math.max(0, Math.min(slides.length - 1, i)); track.scrollTo({ left: left(i), behavior: "smooth" }); }
+          function cur() { let b = 0, d = Infinity; slides.forEach((_, i) => { const x = Math.abs(left(i) - track.scrollLeft); if (x < d) { d = x; b = i; } }); return b; }
+          function mark() { const c = cur(); [...dots.children].forEach((d, i) => d.classList.toggle("on", i === c)); }
+          let t; track.addEventListener("scroll", () => { clearTimeout(t); t = setTimeout(mark, 80); }, { passive: true });
+          document.querySelector(".gl-prev").addEventListener("click", () => go(cur() - 1));
+          document.querySelector(".gl-next").addEventListener("click", () => go(cur() + 1));
+          mark();
+        })();
+      </script>
+    </section>
+
     <section class="newsletter" id="join">
       <div class="wrap newsletter-grid">
         <div class="section-head reveal" style="margin:0">
