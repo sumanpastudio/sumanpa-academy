@@ -80,6 +80,8 @@
     .pill.off { background:rgba(242,160,140,.15); color:var(--error); }
     .pill.mid { background:rgba(201,161,74,.18); color:var(--gold); }
     .vstats { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; margin:18px 0 26px; }
+    .notrack { display:flex; align-items:center; gap:10px; font-size:14px; font-weight:700; color:var(--white); margin:14px 0 0; cursor:pointer; }
+    .notrack input { width:20px; height:20px; accent-color:var(--gold); margin:0; }
     .vh { font-size:15px; font-weight:900; margin:0 0 12px; color:var(--white); }
     .vchart { display:flex; align-items:flex-end; gap:3px; height:170px; padding:10px 0 0; border-bottom:1px solid var(--line); margin-bottom:6px; }
     .vchart .bar { flex:1 1 0; min-width:0; background:var(--gold); border-radius:4px 4px 0 0; position:relative; min-height:2px; }
@@ -276,6 +278,7 @@
             <button class="btn btn-ghost" id="v_refresh">Refresh</button>
           </div>
         </div>
+        <label class="notrack"><input type="checkbox" id="v_notrack" /> Don't count my own visits on this device</label>
         <div class="vstats">
           <div class="stat"><div class="k">Visits today</div><div class="v" id="v_today">–</div></div>
           <div class="stat"><div class="k">Page views</div><div class="v" id="v_views">–</div></div>
@@ -333,7 +336,7 @@
       const { data: { session } } = await sb.auth.getSession();
       $("login-view").classList.toggle("hidden", !!session);
       $("app-view").classList.toggle("hidden", !session);
-      if (session) { $("who").textContent = session.user.email; loadAll(); }
+      if (session) { $("who").textContent = session.user.email; try { if (localStorage.getItem("sa_notrack") === null) localStorage.setItem("sa_notrack", "1"); } catch (e) {} syncNoTrack(); loadAll(); }
     }
     $("login-form").addEventListener("submit", async (e) => {
       e.preventDefault();
@@ -483,6 +486,8 @@
       const REF_NAMES = { direct: "Typed the address / app / QR code", "instagram.com": "Instagram", "l.instagram.com": "Instagram", "facebook.com": "Facebook", "m.facebook.com": "Facebook", "l.facebook.com": "Facebook", "google.com": "Google search", "t.co": "X (Twitter)", "qr": "QR code" };
       barList($("v_refs"), refs, rows.length, k => REF_NAMES[k] || k);
     }
+    function syncNoTrack() { try { $("v_notrack").checked = localStorage.getItem("sa_notrack") === "1"; } catch (e) {} }
+    $("v_notrack").addEventListener("change", (e) => { try { localStorage.setItem("sa_notrack", e.target.checked ? "1" : "0"); } catch (err) {} });
     $("v_refresh").addEventListener("click", loadVisits);
     $("v_range").addEventListener("change", loadVisits);
     document.querySelector('[data-tab="visits"]').addEventListener("click", loadVisits);
