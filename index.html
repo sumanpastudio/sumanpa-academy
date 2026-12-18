@@ -320,9 +320,23 @@
     .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.6s ease, transform 0.6s ease; }
     .reveal.in { opacity: 1; transform: none; }
 
+    .pillar-dots { display: none; }
     @media (max-width: 900px) {
-      .pillars { grid-template-columns: 1fr; }
+      .pillars { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth;
+        margin: 0 -22px; padding: 4px 22px 8px; scroll-padding: 0 22px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+      .pillars::-webkit-scrollbar { display: none; }
+      .pillars .pillar { flex: 0 0 84%; min-width: 0; scroll-snap-align: start; scroll-snap-stop: always; display: flex; flex-direction: column; }
+      .pillars .pillar .pillar-more { margin-top: auto; padding-top: 16px; }
+      .pillars .reveal { opacity: 1; transform: none; }
+      .pillars a.pillar-link:hover { transform: none; }
+      .pillar-dots { display: flex; justify-content: center; align-items: center; gap: 4px; margin-top: 16px; }
+      .pillar-dots button { width: 32px; height: 32px; border: 0; background: none; padding: 0; cursor: pointer; display: grid; place-items: center; }
+      .pillar-dots button::before { content: ""; width: 9px; height: 9px; border-radius: 99px; background: rgba(255,255,255,.28); transition: width .3s, background .3s; }
+      .pillar-dots button.on::before { width: 26px; background: var(--gold); }
+      .pillar-dots button:focus-visible { outline: 2px solid var(--gold); border-radius: 99px; }
+    }
       .about-grid, .newsletter-grid { grid-template-columns: 1fr; gap: 34px; }
+      .about-video { order: -1; }
       .classes-grid { grid-template-columns: 1fr; }
       .gallery-grid { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 180px; }
       .tile.wide { grid-column: span 2; }
@@ -421,6 +435,7 @@
             <span class="pillar-more">Read the articles &rarr;</span>
           </a>
         </div>
+        <div class="pillar-dots" id="pillar-dots" aria-label="Choose a topic"></div>
       </div>
     </section>
 
@@ -772,6 +787,44 @@
       menu.querySelectorAll("a").forEach(a => a.addEventListener("click", close));
       document.addEventListener("click", (e) => { if (!menu.contains(e.target)) close(); });
       document.addEventListener("keydown", (e) => { if (e.key === "Escape") close(); });
+    })();
+  </script>
+  <script>
+    (function () {
+      const track = document.querySelector(".pillars"), dotsBox = document.getElementById("pillar-dots");
+      if (!track || !dotsBox) return;
+      const cards = [...track.querySelectorAll(".pillar")];
+      const mq = matchMedia("(max-width: 900px)");
+      const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      let idx = 0, timer = null, resumeT = null, visible = false;
+      cards.forEach((c, i) => {
+        const b = document.createElement("button");
+        b.type = "button"; b.setAttribute("aria-label", "Show " + c.querySelector("h3").textContent);
+        b.addEventListener("click", () => { go(i); pauseAWhile(); });
+        dotsBox.appendChild(b);
+      });
+      const dots = [...dotsBox.children];
+      function mark(i) { idx = i; dots.forEach((d, j) => d.classList.toggle("on", j === i)); }
+      function go(i) { const c = cards[i]; track.scrollTo({ left: c.offsetLeft - track.offsetLeft - parseFloat(getComputedStyle(track).paddingLeft), behavior: "smooth" }); mark(i); }
+      function current() {
+        const x = track.scrollLeft; let best = 0, bd = Infinity;
+        cards.forEach((c, i) => { const d = Math.abs(c.offsetLeft - track.offsetLeft - parseFloat(getComputedStyle(track).paddingLeft) - x); if (d < bd) { bd = d; best = i; } });
+        return best;
+      }
+      let st; track.addEventListener("scroll", () => { clearTimeout(st); st = setTimeout(() => mark(current()), 80); }, { passive: true });
+      function stop() { clearInterval(timer); timer = null; }
+      function start() {
+        stop();
+        if (still || !mq.matches || !visible || document.hidden) return;
+        timer = setInterval(() => go((current() + 1) % cards.length), 3800);
+      }
+      function pauseAWhile() { stop(); clearTimeout(resumeT); resumeT = setTimeout(start, 7000); }
+      ["touchstart", "pointerdown", "wheel"].forEach(e => track.addEventListener(e, pauseAWhile, { passive: true }));
+      track.addEventListener("focusin", stop);
+      new IntersectionObserver(es => { visible = es[0].isIntersecting; start(); }, { threshold: 0.4 }).observe(track);
+      document.addEventListener("visibilitychange", start);
+      mq.addEventListener ? mq.addEventListener("change", start) : mq.addListener(start);
+      mark(0);
     })();
   </script>
 </body>
