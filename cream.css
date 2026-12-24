@@ -1,0 +1,61 @@
+/* Sumanpa Academy — cream theme (cream background, dark green text) */
+:root { --paper: #f2efe8; --ink: #233a30; --ink-soft: #52645a; --muted: #52645a; --brown-line: #ddd6c8; }
+
+/* Page and full-width bands */
+body, header.nav, .hero, .head, section, .newsletter, .app-band, footer, .nav-links { background: #f2efe8 !important; color: #233a30; }
+header.nav { background: rgba(242,239,232,.94) !important; border-bottom: 1px solid #ddd6c8; color: #233a30; }
+footer { border-top: 1px solid #ddd6c8; }
+
+/* Text */
+h1, h2, h3, .brand, .brand-name, .menu-btn, .hero h1, .head h1, .app-inner h2 { color: #233a30; }
+.brand-name span { color: #a9842f; }
+.eyebrow, .hero .eyebrow, .section-head .eyebrow, .num, .pillar .num, .pillar-more, .tag, .about-video figcaption,
+.foot a.ig, footer a, .card .tag, .more a:hover, .back:hover, .nav-links a:hover { color: #8f6b1e; }
+.tag { background: rgba(169,132,47,.12); }
+.nav-links a, .back, .hero p, .hero p.lead, .section-head p, .about-text p, .app-inner p, .meta, .foot p, footer,
+.pillar p, .card p, .card .date, .gallery-note, .consent, .done p, .class-card p { color: #52645a; }
+.about-text p strong { color: #233a30; }
+.hero h1 .ch { color: #233a30; }
+.nav-links a { border-color: #ddd6c8 !important; }
+
+/* Hero mask in taupe */
+.hero-mask { background-image: url("/logo-mask-taupe.png") !important; opacity: .9 !important; filter: none !important; }
+@media (max-width: 760px) { .hero-mask { opacity: .45 !important; right: -22% !important; } }
+.hero h1 .ch { text-shadow: none !important; filter: none !important; }
+.hero h1 .gold .ch { background-image: linear-gradient(100deg, #7d5d17 0%, #b08a35 22%, #8f6b1e 40%, #7d5d17 60%, #b08a35 80%, #8f6b1e 100%) !important; }
+.hero::before, .hero::after { display: none !important; }
+
+/* Cards on cream */
+.pillar, .card, .form-card, .class-card, .join, .issue { background: #faf8f3 !important; border-color: #ddd6c8 !important; color: #233a30; }
+.topics a.pillar-link, .pillar h3, .card h2, .card h3, .join h2, .join h3 { color: #233a30; }
+.card:hover, a.pillar-link:hover { border-color: #c9a14a !important; }
+.form-card label, .form-card .label { color: #233a30; }
+
+/* Green accent blocks keep green with light text */
+section.cta { background: #1f5c3a !important; }
+.about-card, .about .about-card, .form-card .form-top, .cta, .issue-top, .toast, .av-toast { color: #ffffff; }
+.about-card .quote, .about .about-card .quote, .form-card .form-top h3, .cta h2, .issue-top h2, .issue-top h3 { color: #ffffff; }
+.form-card .form-top p, .cta p, .issue-top p { color: rgba(255,255,255,.85); }
+
+/* Inputs */
+input, select, textarea { background: #ffffff !important; color: #233a30 !important; border: 2px solid #ddd6c8 !important; }
+input:focus, select:focus, textarea:focus { border-color: #c9a14a !important; }
+
+/* Buttons and chips */
+.btn-gold, .btn, .av-ig { color: #233a30; }
+.btn-outline, .av-share, .share-btn, .chip { color: #233a30 !important; border-color: rgba(35,58,48,.35) !important; background: transparent; }
+.btn-outline:hover, .av-share:hover, .share-btn:hover, .chip:hover { border-color: #8f6b1e !important; color: #8f6b1e !important; }
+.chip[aria-pressed="true"] { background: #c9a14a !important; border-color: #c9a14a !important; color: #233a30 !important; }
+.cta .btn.ghost { color: #ffffff; }
+.share-btn.light { border-color: #1f5c3a !important; color: #1f5c3a !important; }
+
+/* Carousel dots */
+.pillar-dots button::before, .gl-dots button::before { background: rgba(35,58,48,.25) !important; }
+.pillar-dots button.on::before, .gl-dots button.on::before { background: #c9a14a !important; }
+
+/* App section help box */
+.ios-help { background: rgba(35,58,48,.07) !important; color: #52645a !important; }
+.app-icon { box-shadow: 0 10px 30px rgba(35,58,48,.2); }
+
+/* Unsubscribe page header */
+.top p { color: #e9dcb8 !important; }
