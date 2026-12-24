@@ -183,6 +183,9 @@
     .pillar p { color: var(--muted); margin: 0; }
     a.pillar-link { display: block; text-decoration: none; color: inherit; transition: transform .2s, border-color .2s; }
     a.pillar-link:hover { transform: translateY(-3px); border-color: var(--gold); }
+    .pillar.img-card { padding: 0; background: none !important; border: 0 !important; border-radius: 22px; overflow: hidden; }
+    .pillar.img-card::before { display: none; }
+    .pillar.img-card img { display: block; width: 100%; height: auto; aspect-ratio: 998 / 842; }
     .pillar-more { display: inline-block; margin-top: 16px; color: var(--gold); font-weight: 800; font-size: 14px; }
 
     /* About */
@@ -389,12 +392,12 @@
     <!-- HERO -->
     <section class="hero">
       <div class="wrap">
-        <p class="eyebrow fade-up">For Ghanaians everywhere</p>
+        <p class="eyebrow fade-up">Rooted in Ghana, open to the world</p>
         <h1 id="hero-title" aria-label="Life. Business. The World.">
           <span class="line" data-text="Life. Business."></span>
           <span class="line gold" data-text="The World."></span>
         </h1>
-        <p class="lead fade-up">At Sumanpa Academy, we share real knowledge about living well, building a business and understanding the world, rooted in who we are as Ghanaians.</p>
+        <p class="lead fade-up">Real knowledge on living well, building a business and understanding the world, from Ghana and the diaspora, for anyone ready to grow.</p>
         <div class="hero-actions fade-up">
           <a href="#join" class="btn btn-gold">Join the newsletter</a>
           <a href="#session" class="btn btn-outline">Book a private session</a>
@@ -413,30 +416,10 @@
           <p>Everything we share comes back to one of these.</p>
         </div>
         <div class="pillars">
-          <a href="/life" class="pillar pillar-link reveal">
-            <div class="num">01</div>
-            <h3>Life</h3>
-            <p>Family, faith, health, growth and finding your way, at home or abroad.</p>
-            <span class="pillar-more">Read the articles &rarr;</span>
-          </a>
-          <a href="/business" class="pillar pillar-link reveal">
-            <div class="num">02</div>
-            <h3>Business</h3>
-            <p>Starting, running and growing a business, managing money and building something that lasts.</p>
-            <span class="pillar-more">Read the articles &rarr;</span>
-          </a>
-          <a href="/world" class="pillar pillar-link reveal">
-            <div class="num">03</div>
-            <h3>The World</h3>
-            <p>What's happening in Ghana, across Africa and around the world, and what it means for us.</p>
-            <span class="pillar-more">Read the articles &rarr;</span>
-          </a>
-          <a href="/road-clinic" class="pillar pillar-link reveal">
-            <div class="num">04</div>
-            <h3>The Road Clinic</h3>
-            <p>Real Ghanaian roads through an engineer's eyes: what is wrong, what it would take to fix, and how to keep it that way.</p>
-            <span class="pillar-more">Read the articles &rarr;</span>
-          </a>
+          <a href="/life" class="pillar pillar-link img-card reveal"><img src="/images/topic-life.jpg" alt="Life: family, faith, health, growth and finding your way, at home or abroad. Read the articles." width="998" height="842" loading="lazy" decoding="async" /></a>
+          <a href="/business" class="pillar pillar-link img-card reveal"><img src="/images/topic-business.jpg" alt="Business: starting, running and growing a business, managing money and building something that lasts. Read the articles." width="998" height="842" loading="lazy" decoding="async" /></a>
+          <a href="/world" class="pillar pillar-link img-card reveal"><img src="/images/topic-world.jpg" alt="The World: what's happening in Ghana, across Africa and around the world, and what it means for us. Read the articles." width="998" height="842" loading="lazy" decoding="async" /></a>
+          <a href="/road-clinic" class="pillar pillar-link img-card reveal"><img src="/images/topic-road-clinic.jpg" alt="The Road Clinic: real Ghanaian roads through an engineer's eyes: what is wrong, what it would take to fix, and how to keep it that way. Read the articles." width="998" height="842" loading="lazy" decoding="async" /></a>
         </div>
         <div class="pillar-dots" id="pillar-dots" aria-label="Choose a topic"></div>
       </div>
@@ -869,7 +852,7 @@
       let idx = 0, timer = null, resumeT = null, visible = false;
       cards.forEach((c, i) => {
         const b = document.createElement("button");
-        b.type = "button"; b.setAttribute("aria-label", "Show " + c.querySelector("h3").textContent);
+        b.type = "button"; const h = c.querySelector("h3"), im = c.querySelector("img"); b.setAttribute("aria-label", "Show " + (h ? h.textContent : (im ? im.alt.split(":")[0] : "topic " + (i + 1))));
         b.addEventListener("click", () => { go(i); pauseAWhile(); });
         dotsBox.appendChild(b);
       });
