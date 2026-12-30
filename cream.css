@@ -59,3 +59,18 @@ input:focus, select:focus, textarea:focus { border-color: #c9a14a !important; }
 
 /* Unsubscribe page header */
 .top p { color: #e9dcb8 !important; }
+
+/* Instagram icon in the top menu */
+.nav-ig { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; flex: none; border-radius: 99px; border: 1px solid #ddd6c8; color: #233a30; margin-left: auto; margin-right: 14px; text-decoration: none; transition: color .2s, border-color .2s; }
+.nav-ig:hover { color: #8f6b1e; border-color: #c9a14a; }
+.nav-ig:focus-visible { outline: 3px solid #c9a14a; outline-offset: 2px; }
+@media (min-width: 761px) { .nav-links { margin-left: auto; } .nav-links + .nav-ig { margin-left: 22px; margin-right: 0; } }
+@media (max-width: 600px) {
+  .nav-ig { width: 34px; height: 34px; margin-right: 10px; }
+  .nav-ig svg { width: 18px; height: 18px; }
+  header.nav .brand-name, header.nav .back { white-space: nowrap; }
+  header.nav .back ~ * , header.nav .nav-ig + .back { font-size: 13px; }
+}
+@media (max-width: 400px) { header.nav .nav-ig ~ .back { font-size: 13px; } header.nav .brand-name { font-size: 16px; } }
+.bk-short { display: none; }
+@media (max-width: 600px) { .bk-full { display: none; } .bk-short { display: inline; } }
